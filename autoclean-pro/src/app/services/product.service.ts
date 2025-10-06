@@ -27,7 +27,7 @@ export class ProductService {
         name: 'Cera Premium Carnaúba',
         description: 'Cera de carnaúba premium para proteção e brilho intenso. Fórmula exclusiva com proteção UV.',
         price: 89.90,
-        image: 'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=500',
+        image: 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=500', // nova imagem de cera carnaúba
         category: 'acabamento',
         inStock: true,
         createdAt: new Date()

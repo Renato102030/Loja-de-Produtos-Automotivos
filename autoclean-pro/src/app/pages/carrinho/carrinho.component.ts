@@ -61,10 +61,7 @@ export class CarrinhoComponent implements OnInit {
       return;
     }
 
-    const order = this.cartService.createOrder();
-    if (order) {
-      alert(`Pedido #${order.id} realizado com sucesso! Total: R$ ${order.total.toFixed(2)}`);
-      this.router.navigate(['/dashboard']);
-    }
+    // Aqui pode criar o pedido, mas redireciona para pagamento
+    this.router.navigate(['/pagamento']);
   }
 }
