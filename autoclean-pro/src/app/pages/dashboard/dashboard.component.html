@@ -1,0 +1,96 @@
+<div class="dashboard-page">
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <h2>Meu Dashboard</h2>
+      <p>Bem-vindo, <strong>{{ currentUser?.name || currentUser?.email }}</strong>!</p>
+    </div>
+
+    <div class="dashboard-stats">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <polyline points="17 11 19 13 23 9"></polyline>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <h3>Conta Ativa</h3>
+          <p>{{ currentUser?.role === 'admin' ? 'Administrador' : 'Usuário' }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 7h-9"></path>
+            <path d="M14 17H5"></path>
+            <circle cx="17" cy="17" r="3"></circle>
+            <circle cx="7" cy="7" r="3"></circle>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <h3>Total de Pedidos</h3>
+          <p>{{ userOrders.length }}</p>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <h3>Total Gasto</h3>
+          <p>R$ {{ getTotalSpent().toFixed(2) }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-content">
+      <h3>Meus Pedidos</h3>
+
+      <div *ngIf="userOrders.length === 0" class="no-orders">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 7h-9"></path>
+          <path d="M14 17H5"></path>
+          <circle cx="17" cy="17" r="3"></circle>
+          <circle cx="7" cy="7" r="3"></circle>
+        </svg>
+        <p>Você ainda não fez nenhum pedido</p>
+        <a routerLink="/home" class="btn-shop">Começar a Comprar</a>
+      </div>
+
+      <div *ngIf="userOrders.length > 0" class="orders-list">
+        <div *ngFor="let order of userOrders" class="order-card">
+          <div class="order-header">
+            <div class="order-id">
+              <strong>Pedido #{{ order.id }}</strong>
+              <span class="order-date">{{ order.createdAt | date: 'dd/MM/yyyy HH:mm' }}</span>
+            </div>
+            <span class="order-status" [ngClass]="getStatusClass(order.status)">
+              {{ getStatusLabel(order.status) }}
+            </span>
+          </div>
+
+          <div class="order-items">
+            <div *ngFor="let item of order.items" class="order-item">
+              <img [src]="item.product.image" [alt]="item.product.name">
+              <div class="item-info">
+                <p class="item-name">{{ item.product.name }}</p>
+                <p class="item-quantity">Quantidade: {{ item.quantity }}</p>
+              </div>
+              <p class="item-price">R$ {{ (item.product.price * item.quantity).toFixed(2) }}</p>
+            </div>
+          </div>
+
+          <div class="order-footer">
+            <span class="order-total">Total: <strong>R$ {{ order.total.toFixed(2) }}</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
