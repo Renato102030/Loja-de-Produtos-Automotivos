@@ -10,14 +10,12 @@ export class ProductService {
   public products: Observable<Product[]>;
 
   constructor() {
-    const storedProducts = localStorage.getItem('products');
-    const initialProducts = storedProducts ? JSON.parse(storedProducts) : this.getDefaultProducts();
+    // Forçar atualização dos produtos removendo cache
+    localStorage.removeItem('products');
+    const initialProducts = this.getDefaultProducts();
     this.productsSubject = new BehaviorSubject<Product[]>(initialProducts);
     this.products = this.productsSubject.asObservable();
-    
-    if (!storedProducts) {
-      this.saveProducts(initialProducts);
-    }
+    this.saveProducts(initialProducts);
   }
 
   private getDefaultProducts(): Product[] {
@@ -27,7 +25,7 @@ export class ProductService {
         name: 'Cera Premium Carnaúba',
         description: 'Cera de carnaúba premium para proteção e brilho intenso. Fórmula exclusiva com proteção UV.',
         price: 89.90,
-        image: 'https://images.unsplash.com/photo-1519864600265-abb23847ef2c?w=500', // nova imagem de cera carnaúba
+        image: 'https://github.com/Renato102030/img/blob/main/1.Jpg.jpg?raw=true',
         category: 'acabamento',
         inStock: true,
         createdAt: new Date()
@@ -37,7 +35,7 @@ export class ProductService {
         name: 'Shampoo Automotivo pH Neutro',
         description: 'Shampoo concentrado com pH neutro, remove sujeira sem agredir a pintura.',
         price: 45.90,
-        image: 'https://images.unsplash.com/photo-1563720360172-67b8f3dce741?w=500',
+        image: 'https://github.com/Renato102030/img/blob/main/6.webp?raw=true',
         category: 'lavagem',
         inStock: true,
         createdAt: new Date()
@@ -47,7 +45,7 @@ export class ProductService {
         name: 'Kit Panos de Microfibra Premium',
         description: 'Kit com 5 panos de microfibra de alta qualidade. Perfeito para polimento e secagem.',
         price: 79.90,
-        image: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=500',
+        image: 'https://github.com/Renato102030/img/blob/main/2.webp?raw=true',
         category: 'acessorios',
         inStock: true,
         createdAt: new Date()
@@ -57,7 +55,7 @@ export class ProductService {
         name: 'Detalhador Spray Quick Detailer',
         description: 'Spray detalhador para remoção rápida de marcas e realce do brilho entre lavagens.',
         price: 54.90,
-        image: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=500',
+        image: 'https://github.com/Renato102030/img/blob/main/4.webp?raw=true',
         category: 'acabamento',
         inStock: true,
         createdAt: new Date()
@@ -67,7 +65,7 @@ export class ProductService {
         name: 'Limpador de Interior Multiuso',
         description: 'Limpador profissional para painel, couro e plásticos internos.',
         price: 39.90,
-        image: 'https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=500',
+        image: 'https://github.com/Renato102030/img/blob/main/5.jpg?raw=true',
         category: 'interior',
         inStock: true,
         createdAt: new Date()
@@ -77,7 +75,7 @@ export class ProductService {
         name: 'Pretinho para Pneus Ultra Brilho',
         description: 'Renovador de pneus com efeito molhado duradouro e proteção UV.',
         price: 34.90,
-        image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=500',
+        image: 'https://github.com/Renato102030/img/blob/main/3.jpg?raw=true',
         category: 'acabamento',
         inStock: true,
         createdAt: new Date()

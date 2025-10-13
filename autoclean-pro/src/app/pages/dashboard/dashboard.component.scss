@@ -38,6 +38,31 @@
   margin-bottom: 3rem;
 }
 
+.dashboard-chart {
+  margin-top: 2rem;
+
+  .chart-wrapper {
+    width: 100%;
+    height: 220px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    padding: 1rem;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+  .tooltip-group rect {
+    pointer-events: none;
+  }
+  .tooltip-group text {
+    pointer-events: none;
+    font-family: 'Lato', sans-serif;
+  }
+}
+
 .stat-card {
   background: #FFFFFF;
   border-radius: 12px;

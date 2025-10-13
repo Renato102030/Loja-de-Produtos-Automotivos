@@ -15,7 +15,7 @@
 
     <nav class="nav-desktop">
       <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
-      <a *ngIf="isLoggedIn" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+  <a *ngIf="isAdmin" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
       <a *ngIf="isAdmin" routerLink="/admin" routerLinkActive="active">Admin</a>
       <a routerLink="/carrinho" routerLinkActive="active" class="cart-link">
         Carrinho
@@ -36,7 +36,7 @@
 
   <nav class="nav-mobile" [class.open]="isMenuOpen">
     <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleMenu()">Home</a>
-    <a *ngIf="isLoggedIn" routerLink="/dashboard" routerLinkActive="active" (click)="toggleMenu()">Dashboard</a>
+  <a *ngIf="isAdmin" routerLink="/dashboard" routerLinkActive="active" (click)="toggleMenu()">Dashboard</a>
     <a *ngIf="isAdmin" routerLink="/admin" routerLinkActive="active" (click)="toggleMenu()">Admin</a>
     <a routerLink="/carrinho" routerLinkActive="active" (click)="toggleMenu()">
       Carrinho

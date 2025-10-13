@@ -122,6 +122,30 @@ export class CartService {
     }
   }
 
+  deleteOrder(orderId: string): void {
+    const orders = this.getOrders().filter(o => o.id !== orderId);
+    localStorage.setItem('orders', JSON.stringify(orders));
+  }
+
+  deleteOrders(orderIds: string[]): void {
+    let orders = this.getOrders();
+    orders = orders.filter(o => !orderIds.includes(o.id));
+    localStorage.setItem('orders', JSON.stringify(orders));
+  }
+
+  /**
+   * Insere pedidos de demonstração (substitui ou adiciona aos existentes dependendo do merge)
+   */
+  seedDemoOrders(demoOrders: Order[], replaceExisting: boolean = false): void {
+    if (replaceExisting) {
+      localStorage.setItem('orders', JSON.stringify(demoOrders));
+      return;
+    }
+    const orders = this.getOrders();
+    const merged = [...orders, ...demoOrders];
+    localStorage.setItem('orders', JSON.stringify(merged));
+  }
+
   private saveCart(cart: CartItem[]): void {
     localStorage.setItem('cart', JSON.stringify(cart));
   }

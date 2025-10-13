@@ -52,7 +52,8 @@ export class LoginComponent {
       if (user?.role === 'admin') {
         this.router.navigate(['/admin']);
       } else {
-        this.router.navigate(['/dashboard']);
+        // Usuários comuns não acessam o dashboard; levá-los para a home
+        this.router.navigate(['/home']);
       }
     } else {
       this.errorMessage = 'Email ou senha inválidos.';

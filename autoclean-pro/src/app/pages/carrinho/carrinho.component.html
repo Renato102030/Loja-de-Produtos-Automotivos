@@ -52,9 +52,16 @@
           <span>R$ {{ total.toFixed(2) }}</span>
         </div>
 
-        <div class="summary-row">
-          <span>Frete</span>
-          <span class="free-shipping">Grátis</span>
+        <div class="frete-calculator">
+          <label for="cep">Calcular Frete</label>
+          <div class="frete-inputs">
+            <input id="cep" type="text" maxlength="8" [(ngModel)]="cep" placeholder="Digite seu CEP">
+            <button (click)="calcularFrete()" class="btn-calcular-frete">Calcular</button>
+          </div>
+          <div class="frete-resultado" *ngIf="freteValue !== null">
+            <span>Frete</span>
+            <span>R$ {{ freteValue.toFixed(2) }}</span>
+          </div>
         </div>
 
         <div class="summary-divider"></div>

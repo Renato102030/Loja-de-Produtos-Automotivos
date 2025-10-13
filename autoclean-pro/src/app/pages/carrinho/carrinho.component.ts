@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { CartService } from '../../services/cart.service';
 import { AuthService } from '../../services/auth.service';
 import { CartItem } from '../../models/cart.model';
@@ -8,13 +9,15 @@ import { CartItem } from '../../models/cart.model';
 @Component({
   selector: 'app-carrinho',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './carrinho.component.html',
   styleUrls: ['./carrinho.component.scss']
 })
 export class CarrinhoComponent implements OnInit {
   cartItems: CartItem[] = [];
   total: number = 0;
+  cep: string = '';
+  freteValue: number | null = null;
 
   constructor(
     public cartService: CartService,
@@ -47,6 +50,20 @@ export class CarrinhoComponent implements OnInit {
     if (confirm('Deseja limpar todo o carrinho?')) {
       this.cartService.clearCart();
     }
+  }
+
+  calcularFrete(): void {
+    const numericCep = this.cep.replace(/\D/g, '');
+    if (!numericCep || numericCep.length < 8) {
+      alert('Informe um CEP válido.');
+      return;
+    }
+
+    // Regra simples de simulação: valores baseados no último dígito do CEP
+    const lastDigit = parseInt(numericCep.charAt(numericCep.length - 1), 10);
+    const base = 12.9; // valor base
+    const variable = (lastDigit % 5) * 3.5; // variação
+    this.freteValue = base + variable;
   }
 
   finalizePurchase(): void {
